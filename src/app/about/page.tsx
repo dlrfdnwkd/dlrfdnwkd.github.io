@@ -15,7 +15,7 @@ export default function About() {
           <li><strong>CO(Customer Owner)</strong>: 맡은 고객에 관한 모든 일을 관리합니다.</li>
         </ul>
         <h2>이 블로그에 쓰는 것</h2>
-        <p>Java, Spring, 서버, DB를 다룹니다. 쓰는 방법에서 멈추지 않고 왜 그렇게 동작하는지까지 적습니다. 회사 일은 비공개라 적지 않습니다.</p>
+        <p>Java, Spring, 서버, DB를 다룹니다. 쓰는 방법에서 멈추지 않고 왜 그렇게 동작하는지까지 적습니다. 회사 코드와 고객 정보는 적지 않습니다.</p>
         <h2>다른 곳</h2>
         <ul>
           <li><a href={site.github}>GitHub</a></li>
