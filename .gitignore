@@ -1,0 +1,21 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 설치와 빌드 결과
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+
+# 예제 빌드 결과
+.gradle/
+examples/*/build/
