@@ -1,7 +1,7 @@
 import java.util.*;
 import java.util.stream.*;
 
-/** 한 건씩 묻기, 같은 답 다시 쓰기, 한 번에 묻기를 비교한다. 실행: java BatchQuery.java */
+/** 한 건씩 묻기, 같은 답 다시 쓰기, 한 번에 묻기를 비교한다. 실행: java "-Dfile.encoding=UTF-8" examples/batch-query/BatchQuery.java */
 public class BatchQuery {
     static int queries;
 

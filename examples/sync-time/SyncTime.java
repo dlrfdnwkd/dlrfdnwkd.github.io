@@ -1,6 +1,6 @@
 import java.util.*;
 
-/** 실패가 있을 때 동기화 시각을 옮기면 데이터가 빠지는 것을 보여 준다. 실행: java SyncTime.java */
+/** 실패가 있을 때 동기화 시각을 옮기면 데이터가 빠지는 것을 보여 준다. 실행: java "-Dfile.encoding=UTF-8" examples/sync-time/SyncTime.java */
 public class SyncTime {
     record Item(String id, int changedAt) {}
 

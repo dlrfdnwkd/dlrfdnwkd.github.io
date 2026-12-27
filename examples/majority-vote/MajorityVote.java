@@ -1,6 +1,6 @@
 import java.util.*;
 
-/** 프레임마다 조금씩 다르게 읽은 번호에서 하나를 정한다. 실행: java MajorityVote.java */
+/** 프레임마다 조금씩 다르게 읽은 번호에서 하나를 정한다. 실행: java "-Dfile.encoding=UTF-8" examples/majority-vote/MajorityVote.java */
 public class MajorityVote {
     record Digit(int value, int x) {}
 
