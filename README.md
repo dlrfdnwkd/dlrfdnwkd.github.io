@@ -49,13 +49,14 @@ npm run check
 
 ## 예제
 
-글에 실은 예제는 `examples/`에 있습니다. JDK 17 이상이 필요합니다.
+글에 실은 예제는 `examples/`에 있습니다. Java 예제에는 JDK 17 이상, Python 예제에는 Python 3이 필요합니다.
 
 - `transactional`: Gradle을 쓰는 Spring Boot 예제입니다. 그 폴더에서 `gradle run`으로 돌립니다.
 - 나머지는 파일 하나짜리입니다. 저장소 맨 위 폴더에서 이렇게 돌립니다.
 
 ```powershell
 java "-Dfile.encoding=UTF-8" examples/batch-query/BatchQuery.java
+python -X utf8 examples/group-by/group_by.py
 ```
 
 ## 올리기
