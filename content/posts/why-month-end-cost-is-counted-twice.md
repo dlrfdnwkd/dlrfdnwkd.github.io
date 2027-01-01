@@ -70,7 +70,7 @@ and paid_at <= '2026-10-31' + interval 1 day
 그래서 하루를 더하기 전에 시각을 먼저 떼어 냅니다. MySQL에서는 `date()`를 씁니다.
 
 ```sql
-and paid_at < date(#{dateTo}) + interval 1 day
+and paid_at < date(#{lastDay}) + interval 1 day
 ```
 
 끝이 0시로 오든 23:59:59로 오든 결과가 같습니다. 시각을 떼는 함수는 **열이 아니라 입력값**에 씁니다. `date(paid_at)`처럼 열을 감싸면 그 열의 일반 인덱스로 범위를 좁히기 어렵습니다.

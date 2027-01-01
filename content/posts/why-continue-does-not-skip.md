@@ -22,73 +22,73 @@ coverText: for { for { continue } }
 
 ## 왜 건너뛰지 않을까
 
-이 글을 위해 새로 만든 예제입니다. 부품 네 개 가운데 `다리 1`과 `나사`는 이미 썼습니다. 둘을 빼고 보여 주려고 합니다.
+이 글을 위해 새로 만든 예제입니다. 네 명을 초대했고, 아직 답하지 않은 사람에게만 다시 물어보려고 합니다. 나래와 라온은 이미 답했습니다.
 
 ```java
-for (Part part : parts) {
-    for (Used used : usedParts) {
-        if (isSame(part, used)) {
-            continue;              // 안쪽 반복만 넘어간다
-        }
+for (String guest : invited) {
+    for (String name : answered) {
+        if (guest.equals(name)) continue;   // 안쪽 반복만 넘어간다
     }
-    result.add(part.name());       // 그래서 언제나 실행된다
+    remind(guest);                          // 그래서 언제나 실행된다
 }
 ```
 
 ```text
-이미 쓴 부품: 다리 1, 나사
-1. 안쪽에서 continue: [상판, 다리 1, 다리 2, 나사]
+초대한 사람: [가람, 나래, 다온, 라온]
+이미 답한 사람: [라온, 나래]
+1. 안쪽에서 continue
+   가람에게 다시 물어보기
+   나래에게 다시 물어보기
+   다온에게 다시 물어보기
+   라온에게 다시 물어보기
 ```
 
-하나도 빠지지 않았습니다. `continue`를 만나면 **다음 `used`로** 넘어갈 뿐이고, 안쪽 반복이 끝나면 `result.add`가 그대로 실행됩니다. 안쪽 반복문은 돌기만 하고 아무 일도 하지 않은 셈입니다.
+이미 답한 두 사람에게도 다시 물어봅니다. `continue`를 만나면 **다음 `name`으로** 넘어갈 뿐이고, 안쪽 반복이 끝나면 `remind`가 그대로 실행됩니다. 안쪽 반복문은 돌기만 하고 아무 일도 하지 않은 셈입니다.
 
 이 오류는 눈에 잘 띄지 않습니다.
 
 - 예외가 나지 않습니다.
 - 조건도 맞고 `continue`도 있어서, 읽으면 맞는 코드처럼 보입니다.
-- 이미 쓴 부품이 없는 자료로 시험하면 결과도 맞습니다.
+- 아무도 답하지 않은 자료로 시험하면 결과도 맞습니다.
 
 ## 고치기: Set으로 한 번에 확인하기
 
 ```java
-Set<Used> usedSet = new HashSet<>(usedParts);
+Set<String> done = new HashSet<>(answered);
 
-for (Part part : parts) {
-    if (usedSet.contains(new Used(part.id(), part.no()))) {
-        continue;                  // 이제 바깥 반복을 넘긴다
-    }
-    result.add(part.name());
+for (String guest : invited) {
+    if (!done.contains(guest)) remind(guest);
 }
 ```
 
 ```text
-3. Set으로 확인: [상판, 다리 2]
+2. Set으로 확인
+   가람에게 다시 물어보기
+   다온에게 다시 물어보기
 ```
 
-안쪽 반복문이 없어지니 `continue`가 가리키는 곳도 하나뿐입니다. 부품이 많을 때 확인하는 횟수도 크게 줄어듭니다. 겹치는 부품이 하나도 없을 때를 세어 봤습니다.
+안쪽 반복문이 없어지니 `continue`도 필요 없습니다. 사람이 많을 때 확인하는 횟수도 크게 줄어듭니다. 답한 사람이 초대한 사람과 한 명도 겹치지 않을 때를 세어 봤습니다.
 
-| 부품과 쓴 부품 | 안쪽 반복문 | Set |
+| 초대한 사람과 답한 사람 | 안쪽 반복문 | Set |
 |---|---|---|
-| 100개씩 | 10,000번 비교 | 100번 찾기 |
-| 10,000개씩 | 100,000,000번 비교 | 10,000번 찾기 |
+| 100명씩 | 10,000번 비교 | 100번 찾기 |
+| 10,000명씩 | 100,000,000번 비교 | 10,000번 찾기 |
 
-`Set`에서 찾으려면 **같다는 기준**이 맞아야 합니다. 예제의 `Used`는 `record`라서 값이 같으면 같은 것으로 봅니다. 보통 클래스라면 `equals`와 `hashCode`를 만들어야 합니다.
+`Set`에서 찾으려면 **같다는 기준**이 맞아야 합니다. `String`은 글자가 같으면 같은 것으로 봅니다. 직접 만든 클래스를 넣는다면 `equals`와 `hashCode`를 만들어야 합니다.
 
-두 값을 글자로 이어 붙여 열쇠로 쓸 때는 사이에 구분하는 글자를 넣습니다. 그냥 붙이면 `1`과 `23`, `12`와 `3`이 모두 `123`이 됩니다.
+예제는 짧게 쓰려고 이름으로 비교했습니다. 실제로는 이름이 같은 사람이 있을 수 있으니 회원 번호처럼 **겹치지 않는 값**으로 비교합니다.
 
 ## 다른 방법: 이름표 붙이기
 
 Java에서는 바깥 반복문에 이름을 붙이고, 어디를 넘길지 정할 수도 있습니다.
 
 ```java
-parts:
-for (Part part : parts) {
-    for (Used used : usedParts) {
-        if (isSame(part, used)) {
-            continue parts;
-        }
+guests:
+for (String guest : invited) {
+    for (String name : answered) {
+        if (guest.equals(name)) continue guests;
     }
-    result.add(part.name());
+    remind(guest);
 }
 ```
 
