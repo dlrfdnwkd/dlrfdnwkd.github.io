@@ -31,6 +31,7 @@ coverText: copy() = 값 + 표시
 
 ```java
 class Doc implements Cloneable {
+    int id;
     String title;
     String note;
     List<String> clearFields = new ArrayList<>();  // 저장할 때 비울 칸
